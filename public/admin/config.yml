@@ -1,0 +1,241 @@
+# Sveltia CMS – https://github.com/sveltia/sveltia-cms
+backend:
+  name: github
+  repo: SaschaUlreich/gertix-rework
+  branch: main
+
+media_folder: public/media/uploads
+public_folder: /media/uploads
+locale: de
+
+# Reusable field groups ------------------------------------------------------
+x-margins: &margins
+  label: Abstände (px)
+  name: margins
+  widget: object
+  required: false
+  collapsed: true
+  fields:
+    - { label: Desktop oben, name: lgTop, widget: number, required: false, default: 100 }
+    - { label: Desktop unten, name: lgBottom, widget: number, required: false, default: 100 }
+    - { label: Tablet oben, name: mdTop, widget: number, required: false, default: 50 }
+    - { label: Tablet unten, name: mdBottom, widget: number, required: false, default: 50 }
+    - { label: Mobile oben, name: smTop, widget: number, required: false, default: 20 }
+    - { label: Mobile unten, name: smBottom, widget: number, required: false, default: 20 }
+
+x-anchor: &anchor { label: Anker-ID, name: id, widget: string, required: false }
+
+x-button: &button
+  label: Button
+  name: button
+  widget: object
+  required: false
+  fields:
+    - { label: Text, name: label, widget: string }
+    - { label: Link, name: href, widget: string }
+
+x-links: &links
+  - { label: Text, name: label, widget: string }
+  - { label: Link, name: href, widget: string }
+
+collections:
+  # Pages: freely composed from blocks ---------------------------------------
+  - name: pages
+    label: Seiten
+    label_singular: Seite
+    folder: src/content/pages
+    extension: yml
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Titel, name: title, widget: string }
+      - { label: Meta-Beschreibung, name: description, widget: text, required: false }
+      - label: Blöcke
+        label_singular: Block
+        name: blocks
+        widget: list
+        typeKey: type
+        types:
+          - label: Hero
+            name: hero
+            widget: object
+            summary: "Hero – {{heading}}"
+            fields:
+              - { label: Überschrift, name: heading, widget: text, hint: Zeilenumbruch = neue Zeile }
+              - { label: Intro, name: intro, widget: text, required: false }
+              - *button
+              - { label: Video (mp4), name: video, widget: file, required: false }
+              - { label: Posterbild, name: poster, widget: image, required: false }
+              - label: Ticker
+                name: ticker
+                widget: list
+                summary: "{{text}} {{separator}}"
+                fields:
+                  - { label: Text, name: text, widget: string }
+                  - { label: Trennzeichen, name: separator, widget: select, options: ["×", "→", "*"], default: "×" }
+              - { label: Ticker-Dauer (Sek.), name: tickerDuration, widget: number, default: 120 }
+              - *anchor
+              - *margins
+          - label: Statement-Text + KPIs
+            name: statementText
+            widget: object
+            summary: "Statement – {{text | truncate(40)}}"
+            fields:
+              - { label: Text, name: text, widget: text, hint: "**Wort** wird zur Pill" }
+              - label: KPIs
+                name: kpis
+                widget: list
+                summary: "{{value}} {{label}}"
+                fields:
+                  - { label: Wert, name: value, widget: string }
+                  - { label: Beschriftung, name: label, widget: string }
+              - *anchor
+              - *margins
+          - label: Text-Animation + Lottie
+            name: textAnimation
+            widget: object
+            summary: "Text-Animation – {{heading}}"
+            fields:
+              - { label: Subline, name: subline, widget: string, required: false }
+              - { label: Überschrift, name: heading, widget: text, hint: Zeilenumbruch = neue Zeile }
+              - { label: Absätze, name: items, widget: list, field: { label: Absatz, name: item, widget: text } }
+              - *button
+              - { label: Lottie (json), name: lottie, widget: file, required: false }
+              - *anchor
+              - *margins
+          - label: Business Areas
+            name: businessAreas
+            widget: object
+            summary: Business Areas (aus Sammlung)
+            fields:
+              - { label: Karten beim Scrollen stapeln, name: snap, widget: boolean, default: true }
+              - *anchor
+              - *margins
+          - label: Logo-Galerie
+            name: logoGallery
+            widget: object
+            summary: "Logos – {{heading}}"
+            fields:
+              - { label: Überschrift, name: heading, widget: string, required: false }
+              - label: Logos
+                name: logos
+                widget: list
+                summary: "{{alt}}"
+                fields:
+                  - { label: Logo, name: image, widget: image }
+                  - { label: Alt-Text, name: alt, widget: string, required: false }
+                  - { label: Link, name: href, widget: string, required: false }
+                  - { label: In neuem Tab öffnen, name: newTab, widget: boolean, default: true }
+              - *anchor
+              - *margins
+          - label: Newsletter
+            name: newsletter
+            widget: object
+            summary: "Newsletter – {{heading}}"
+            fields:
+              - { label: Überschrift, name: heading, widget: string }
+              - { label: Subline, name: subline, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false }
+              - *anchor
+              - *margins
+          - label: Beitragsgalerie
+            name: postGallery
+            widget: object
+            summary: "Beitragsgalerie – {{heading}}"
+            fields:
+              - { label: Überschrift, name: heading, widget: string, required: false }
+              - *anchor
+              - *margins
+          - label: Kontakt
+            name: contact
+            widget: object
+            summary: "Kontakt – {{heading}}"
+            fields:
+              - { label: Überschrift, name: heading, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - *anchor
+              - *margins
+
+  # Entries with a fixed structure -------------------------------------------
+  - name: businessAreas
+    label: Business Areas
+    label_singular: Business Area
+    folder: src/content/business-areas
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Titel, name: title, widget: string }
+      - { label: Nummer / Reihenfolge, name: order, widget: number, value_type: int }
+      - { label: Labels, name: labels, widget: list, field: { label: Label, name: label, widget: string } }
+      - { label: Kurztext, name: excerpt, widget: text }
+      - { label: Bild, name: image, widget: image, required: false }
+      - { label: Bild Alt-Text, name: imageAlt, widget: string, required: false }
+      - { label: Kartenfarbe, name: cardBg, widget: color, default: "#E8EBEB" }
+      - label: Textfarbe
+        name: scheme
+        widget: select
+        default: dark-on-light
+        options:
+          - { label: Dunkel auf Hell, value: dark-on-light }
+          - { label: Hell auf Dunkel, value: light-on-dark }
+      - { label: Inhalt, name: body, widget: markdown, required: false }
+
+  - name: exhibitions
+    label: Exhibitions
+    label_singular: Exhibition
+    folder: src/content/exhibitions
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, date, title]
+    fields:
+      - { label: Titel, name: title, widget: string }
+      - { label: Datum, name: date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { label: Reihenfolge, name: order, widget: number, value_type: int, default: 0 }
+      - { label: Kurztext, name: excerpt, widget: text }
+      - { label: Bild, name: image, widget: image, required: false }
+      - { label: Bild Alt-Text, name: imageAlt, widget: string, required: false }
+      - { label: Video (mp4, statt Bild), name: video, widget: file, required: false }
+      - { label: Inhalt, name: body, widget: markdown, required: false }
+
+  # Global settings ----------------------------------------------------------
+  - name: settings
+    label: Einstellungen
+    files:
+      - name: site
+        label: Website
+        file: src/content/settings/site.yml
+        fields:
+          - { label: Name, name: siteName, widget: string }
+          - { label: Navigation, name: nav, widget: list, summary: "{{label}}", fields: *links }
+          - label: Kontakt
+            name: contact
+            widget: object
+            fields:
+              - { label: Telefon (Anzeige), name: phone, widget: string }
+              - { label: Telefon-Link, name: phoneHref, widget: string }
+              - { label: WhatsApp-Link, name: whatsapp, widget: string }
+              - { label: E-Mail, name: email, widget: string }
+              - { label: LinkedIn, name: linkedin, widget: string }
+              - { label: Termin-Link, name: booking, widget: string }
+              - { label: Termin-Text, name: bookingLabel, widget: string }
+              - { label: Datenschutz-Link, name: privacyHref, widget: string }
+              - { label: Formular-Endpoint, name: formEndpoint, widget: string, required: false }
+          - label: Footer
+            name: footer
+            widget: object
+            fields:
+              - { label: Newsletter-Überschrift, name: newsletterHeading, widget: string }
+              - { label: Newsletter-Text, name: newsletterText, widget: text }
+              - { label: Adresse, name: address, widget: text }
+              - { label: Copyright, name: copyright, widget: string }
+              - { label: Footer-Navigation, name: nav, widget: list, summary: "{{label}}", fields: *links }
+              - { label: Rechtliche Links, name: legal, widget: list, summary: "{{label}}", fields: *links }
+          - label: Newsletter
+            name: newsletter
+            widget: object
+            fields:
+              - { label: Anmelde-Endpoint, name: endpoint, widget: string, required: false }
+              - { label: Datenschutz-Link, name: privacyHref, widget: string }

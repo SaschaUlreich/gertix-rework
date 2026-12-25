@@ -1,0 +1,252 @@
+---
+import { getCollection } from "astro:content";
+import { asset } from "../../lib/asset";
+const { block } = Astro.props;
+const posts = (await getCollection("exhibitions")).sort((a, b) => a.data.order - b.data.order);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+{block.heading && <div class="inner"><h2 class="post-gallery__heading">{block.heading}</h2></div>}
+<div class="swiper">
+  <div class="swiper-wrapper">
+    {posts.map((post) => (
+      <article class="post-gallery__item swiper-slide">
+        <a class="link" href={`/exhibitions/${post.id}/`}>
+          <header>
+            <span class="item__label item__title">{post.data.title}</span>
+            <span class="item__label item__date">{fmt(post.data.date)}</span>
+          </header>
+          {post.data.video
+            ? <video class="thumbnail thumbnail--vid" src={asset(post.data.video)} autoplay muted loop playsinline></video>
+            : <div class="thumbnail thumbnail--img">{post.data.image && <img src={asset(post.data.image)} alt={post.data.imageAlt} loading="lazy" decoding="async" />}</div>}
+          <div class="excerpt">
+            <p class="excerpt__text">{post.data.excerpt}</p>
+            <span class="read-more">
+              <span>read more</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                <path d="M8.50244 7.15244C8.50244 5.22127 10.068 3.65575 11.9991 3.65575" stroke="currentColor" />
+                <path d="M8.50244 0.000127411C8.50244 1.9313 10.068 3.49682 11.9991 3.49682" stroke="currentColor" />
+                <path d="M12 3.57627L6.25276e-07 3.57627" stroke="currentColor" />
+              </svg>
+            </span>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  import Swiper from "swiper";
+  import { FreeMode, Mousewheel } from "swiper/modules";
+  import "swiper/css";
+  import "swiper/css/free-mode";
+
+  document.querySelectorAll<HTMLElement>(".cb-block--post-gallery .swiper").forEach((swiperEl) => {
+    const swiper = new Swiper(swiperEl, {
+      modules: [FreeMode, Mousewheel],
+      slidesPerView: "auto",
+      freeMode: { enabled: true, momentum: false },
+      grabCursor: true,
+      mousewheel: { enabled: true, forceToAxis: false, releaseOnEdges: true, sensitivity: 1 },
+    });
+
+    const wrapper = swiper.wrapperEl;
+    const originals = Array.from(wrapper.children);
+    if (originals.length === 0) return;
+
+    // Duplicate the set until it is wide enough to loop without a visible gap
+    const setWidth = () => (wrapper.children[originals.length] as HTMLElement).offsetLeft;
+    const appendSet = () => originals.forEach((slide) => {
+      const clone = slide.cloneNode(true) as HTMLElement;
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+      wrapper.appendChild(clone);
+    });
+    appendSet();
+    while (wrapper.scrollWidth < setWidth() + window.innerWidth * 2 && wrapper.children.length < originals.length * 8) appendSet();
+    swiper.update();
+
+    const oneSetWidth = setWidth();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let isPaused = reducedMotion;
+    if (!reducedMotion) {
+      swiperEl.addEventListener("mouseenter", () => { isPaused = true; });
+      swiperEl.addEventListener("mouseleave", () => { isPaused = false; });
+      swiper.on("touchStart", () => { isPaused = true; });
+      swiper.on("touchEnd", () => { isPaused = false; });
+    }
+
+    const pixelsPerSecond = 40;
+    let last: number | null = null;
+
+    const autoScroll = (timestamp: number) => {
+      if (last === null) last = timestamp;
+      const elapsed = Math.min(timestamp - last, 100);
+      last = timestamp;
+
+      let translate = swiper.translate;
+      if (!isPaused) translate -= (pixelsPerSecond * elapsed) / 1000;
+
+      translate %= oneSetWidth;
+      if (translate > 0) translate -= oneSetWidth;
+
+      swiper.setTranslate(translate);
+      requestAnimationFrame(autoScroll);
+    };
+    requestAnimationFrame(autoScroll);
+  });
+</script>
+
+<style is:global>
+.cb-block--post-gallery {
+  min-width: 0;
+  overflow: hidden;
+
+  .swiper {
+    --swiper-wrapper-transition-timing-function: linear;
+  }
+
+  .post-gallery__heading {
+    color: var(--neutral-600);
+    margin-block-end: 2.5rem;
+
+    @media screen and (max-width: 1024px) {
+      padding-inline: 1rem;
+    }
+  }
+
+  .post-gallery__item {
+    width: 25.18rem;
+    max-width: 85vw;
+    aspect-ratio: 400 / 670;
+    border: dashed 0.5px var(--neutral-400);
+    border-right: none;
+
+    &:last-child {
+      border-right: dashed 0.5px var(--neutral-400);
+    }
+
+    .link {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+
+      header {
+        flex: 0 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.5rem;
+
+        .item__title {
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          font-weight: 400;
+        }
+
+        .item__date {
+          font-size: 0.8rem;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+      }
+
+      .thumbnail {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden;
+        transition: flex-basis 0.7s ease;
+
+        & img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+        }
+      }
+
+      .thumbnail--vid,
+      .thumbnail--img {
+        clip-path: inset(0.5rem round var(--border-radius));
+        transition: clip-path 0.7s ease;
+      }
+
+      .thumbnail--vid {
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .excerpt {
+        flex: 0 0 0;
+        overflow: hidden;
+        padding-inline: 1rem;
+        font-size: 0.875rem;
+        transition: flex-basis 0.7s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+
+        .read-more {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          align-self: flex-end;
+          padding-block-end: 3rem;
+
+          & > span {
+            position: relative;
+
+            &::after {
+              content: "";
+              position: absolute;
+              inset-block-end: 0;
+              inset-inline-start: 0;
+              width: 100%;
+              height: 0.5px;
+              background-color: currentColor;
+              transform: scaleX(0);
+              transform-origin: left;
+              transition: transform 0.3s ease;
+            }
+          }
+
+          &:hover > span::after {
+            transform: scaleX(1);
+          }
+        }
+      }
+
+      @media screen and (max-width: 767px) {
+        .thumbnail--vid,
+        .thumbnail--img {
+          clip-path: inset(1rem 0.5rem 0.5rem 0.5rem round var(--border-radius));
+        }
+
+        .excerpt {
+          flex-basis: 12rem;
+          padding-block: 0.5rem;
+        }
+      }
+
+      @media screen and (min-width: 768px) {
+        &:hover {
+          .thumbnail--vid,
+          .thumbnail--img {
+            clip-path: inset(1rem 0.5rem 0.5rem 0.5rem round var(--border-radius));
+          }
+
+          .excerpt {
+            flex-basis: 12rem;
+            padding-block: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+</style>

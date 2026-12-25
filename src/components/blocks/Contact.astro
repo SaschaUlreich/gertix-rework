@@ -1,0 +1,391 @@
+---
+import { getEntry } from "astro:content";
+const { block } = Astro.props;
+const { contact } = (await getEntry("settings", "site"))!.data;
+---
+<div class="contact__inner">
+  <div class="contact__left">
+    <h2 class="contact__heading">{block.heading}</h2>
+    {block.text && <div class="contact__text"><p>{block.text}</p></div>}
+    <div class="contact__details">
+      <p class="contact__details-find-us">Find us on:</p>
+      <div class="contact__detail-wrapper">
+        <a href={contact.whatsapp} class="contact__detail" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M0 16L1.12466 11.8913C0.430666 10.6887 0.0659999 9.32533 0.0666665 7.92733C0.0686665 3.55667 3.62533 0 7.99532 0C10.116 0.000666667 12.1066 0.826667 13.604 2.32533C15.1006 3.824 15.9246 5.816 15.924 7.93467C15.922 12.306 12.3653 15.8627 7.99532 15.8627C6.66865 15.862 5.36132 15.5293 4.20332 14.8973L0 16ZM4.39799 13.462C5.51532 14.1253 6.58198 14.5227 7.99265 14.5233C11.6246 14.5233 14.5833 11.5673 14.5853 7.93333C14.5866 4.292 11.642 1.34 7.99798 1.33867C4.36332 1.33867 1.40666 4.29467 1.40533 7.928C1.40466 9.41133 1.83933 10.522 2.56933 11.684L1.90333 14.116L4.39799 13.462ZM11.9893 9.81933C11.94 9.73667 11.808 9.68733 11.6093 9.588C11.4113 9.48867 10.4373 9.00933 10.2553 8.94333C10.074 8.87733 9.94198 8.844 9.80931 9.04267C9.67731 9.24067 9.29731 9.68733 9.18198 9.81933C9.06665 9.95133 8.95065 9.968 8.75265 9.86867C8.55465 9.76933 7.91598 9.56067 7.15932 8.88533C6.57065 8.36 6.17265 7.71133 6.05732 7.51267C5.94199 7.31467 6.04532 7.20733 6.14399 7.10867C6.23332 7.02 6.34199 6.87733 6.44132 6.76133C6.54199 6.64667 6.57465 6.564 6.64132 6.43133C6.70732 6.29933 6.67465 6.18333 6.62465 6.084C6.57465 5.98533 6.17865 5.01 6.01399 4.61333C5.85265 4.22733 5.68932 4.27933 5.56799 4.27333L5.18799 4.26667C5.05599 4.26667 4.84132 4.316 4.65999 4.51467C4.47866 4.71333 3.96666 5.192 3.96666 6.16733C3.96666 7.14267 4.67666 8.08467 4.77532 8.21667C4.87466 8.34867 6.17199 10.35 8.15932 11.208C8.63198 11.412 9.00131 11.534 9.28865 11.6253C9.76331 11.776 10.1953 11.7547 10.5366 11.704C10.9173 11.6473 11.7086 11.2247 11.874 10.762C12.0393 10.2987 12.0393 9.902 11.9893 9.81933Z" />
+          </svg>
+          <span class="contact__detail-link">{contact.phone}</span>
+        </a>
+        <a href={contact.linkedin} class="contact__detail" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M14.8156 0H1.18125C0.528125 0 0 0.515625 0 1.15313V14.8438C0 15.4813 0.528125 16 1.18125 16H14.8156C15.4688 16 16 15.4813 16 14.8469V1.15313C16 0.515625 15.4688 0 14.8156 0ZM4.74687 13.6344H2.37188V5.99687H4.74687V13.6344ZM3.55938 4.95625C2.79688 4.95625 2.18125 4.34062 2.18125 3.58125C2.18125 2.82188 2.79688 2.20625 3.55938 2.20625C4.31875 2.20625 4.93437 2.82188 4.93437 3.58125C4.93437 4.3375 4.31875 4.95625 3.55938 4.95625ZM13.6344 13.6344H11.2625V9.92188C11.2625 9.0375 11.2469 7.89687 10.0281 7.89687C8.79375 7.89687 8.60625 8.8625 8.60625 9.85938V13.6344H6.2375V5.99687H8.5125V7.04063H8.54375C8.85937 6.44063 9.63438 5.80625 10.7875 5.80625C13.1906 5.80625 13.6344 7.3875 13.6344 9.44375V13.6344V13.6344Z" />
+          </svg>
+          <span class="contact__detail-link">LinkedIn</span>
+        </a>
+      </div>
+      <div class="contact__detail-wrapper">
+        <a href={contact.booking} class="contact__detail" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" aria-hidden="true">
+            <path d="M200-640h560v-80H200v80Zm0 0v-80 80Zm0 560q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v227q-19-9-39-15t-41-9v-43H200v400h252q7 22 16.5 42T491-80H200Zm378.5-18.5Q520-157 520-240t58.5-141.5Q637-440 720-440t141.5 58.5Q920-323 920-240T861.5-98.5Q803-40 720-40T578.5-98.5ZM787-145l28-28-75-75v-112h-40v128l87 87Z" />
+          </svg>
+          <span class="contact__detail-link">{contact.bookingLabel}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="contact__right">
+    <form class="contact__form" data-endpoint={contact.formEndpoint}>
+      <div class="contact__honeypot" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="contact__form-field">
+        <label for="contact-name">Name</label>
+        <input type="text" id="contact-name" name="contact_name" placeholder="Enter your name" required autocomplete="name" />
+      </div>
+      <div class="contact__form-field">
+        <label for="contact-email">Email</label>
+        <input type="email" id="contact-email" name="contact_email" placeholder="Enter your email address" required autocomplete="email" />
+      </div>
+      <div class="contact__form-field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="contact_message" rows="2" placeholder="Send us a message" required></textarea>
+      </div>
+      <div class="contact__form-privacy">
+        <input type="checkbox" id="contact-privacy" name="contact_privacy" value="1" required />
+        <label for="contact-privacy">
+          I agree that my data will be processed to handle my request. More information in the <a href={contact.privacyHref} target="_blank" rel="noopener">privacy policy</a>.
+        </label>
+      </div>
+      <button type="submit" class="contact-button">
+        <span class="cb-button__title">Send</span>
+        <span class="cb-button__arrow" aria-hidden="true"></span>
+      </button>
+      <p class="contact__form-status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>(".contact__form").forEach((form) => {
+    const status = form.querySelector<HTMLElement>(".contact__form-status");
+    const setStatus = (text: string, state: "is-success" | "is-error") => {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.remove("is-success", "is-error");
+      status.classList.add(state);
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (data.get("website")) return; // honeypot
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        setStatus("The contact form is not connected to a mail service yet.", "is-error");
+        return;
+      }
+
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        setStatus("Thank you! Your message has been sent.", "is-success");
+      } catch {
+        setStatus("Something went wrong. Please try again or send us an email.", "is-error");
+      }
+    });
+  });
+</script>
+
+<style is:global>
+@layer child-theme {
+  .cb-block--contact {
+    padding-block: 5rem;
+
+    @media (max-width: 1024px) {
+      padding-inline: 1.25rem;
+      padding-block: 3rem;
+    }
+
+    .contact__inner {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10rem;
+
+      @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    /* LEFT COLUMN */
+    .contact__left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact__heading {
+      font-family: var(--font-secondary);
+      font-weight: 300;
+      line-height: 1.24;
+      text-transform: uppercase;
+      color: var(--neutral-600);
+    }
+
+    .contact__text {
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      line-height: 1.34;
+      color: var(--neutral-600);
+      margin-block-end: 2rem;
+    }
+
+    .contact__details {
+      list-style: none;
+      margin: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      background-color: var(--neutral-200);
+      border: 1px solid var(--neutral-300);
+      border-radius: 2px;
+
+      @media screen and (min-width: 768px) and (max-width: 1024px) {
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        .contact__details-find-us {
+          flex-basis: 100%;
+        }
+      }
+
+      .contact__detail {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        border: var(--border-style);
+        border-radius: var(--border-radius);
+        padding: 0.5rem 0.75rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+
+        svg {
+          fill: var(--neutral-600);
+          transition: fill 0.15s ease;
+        }
+
+        &:hover {
+          background-color: var(--neutral-100);
+          border-style: solid;
+        }
+
+        &:hover .contact__detail-link {
+          color: var(--chromata-600);
+        }
+
+        &:hover svg {
+          fill: var(--chromata-400);
+        }
+      }
+
+      .contact__details-find-us {
+        text-transform: uppercase;
+        color: var(--neutral-400);
+      }
+
+      .contact__detail-wrapper {
+        display: flex;
+        gap: 0.5rem;
+
+        @media screen and (max-width: 1024px) {
+          flex-direction: column;
+        }
+
+        .contact__detail-link {
+          font-family: var(--font-primary);
+          font-size: 1rem;
+          color: var(--neutral-600);
+          text-decoration: none;
+          transition: color 0.15s ease;
+        }
+      }
+    }
+
+    /* RIGHT COLUMN — FORM */
+    .contact__form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 4rem;
+
+      @media screen and (max-width: 1024px) {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+
+    .contact__honeypot {
+      display: none;
+    }
+
+    .contact__form-field {
+      grid-column: 1;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      margin-inline-end: 1rem;
+      margin-block-end: 1rem;
+      border-top: 0.5px dashed var(--neutral-600);
+      padding-block-start: 0.5rem;
+      transition: border-top-color 0.15s ease;
+
+      @media screen and (max-width: 1024px) {
+        width: 100%;
+        margin-inline-end: 0rem;
+      }
+
+      &:hover {
+        border-top-style: solid;
+      }
+
+      label {
+        font-family: var(--font-primary);
+        font-size: 1rem;
+        text-transform: capitalize;
+        letter-spacing: 0.04em;
+        color: var(--neutral-600);
+        flex-shrink: 0;
+        padding-block-start: 0.35rem;
+      }
+
+      input,
+      textarea {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        font-family: var(--font-primary);
+        font-size: 1rem;
+        line-height: 1.34;
+        color: var(--neutral-600);
+        outline: none;
+        resize: none;
+        transition: border-bottom-color 0.15s ease;
+        padding-right: 1rem;
+        padding-top: 0.25rem;
+
+        &::placeholder {
+          color: var(--neutral-300);
+          font-family: var(--font-primary);
+          transition: transform 0.15s ease;
+        }
+
+        &:focus {
+          border-bottom-color: var(--neutral-600);
+        }
+      }
+
+      &:focus-within {
+        border-top-style: solid;
+      }
+
+      &:hover input::placeholder,
+      &:hover textarea::placeholder {
+        transform: translateY(0.2rem);
+      }
+    }
+
+    .contact__form-privacy {
+      grid-column: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-inline-end: 1rem;
+
+      input[type="checkbox"] {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        margin: 0.125rem 0 0;
+        accent-color: var(--neutral-400);
+        cursor: pointer;
+      }
+
+      label {
+        font-family: var(--font-primary);
+        font-size: 0.875rem;
+        line-height: 1.34;
+        color: var(--neutral-600);
+        cursor: pointer;
+
+        a {
+          color: inherit;
+          text-decoration: underline;
+
+          &:hover {
+            color: var(--chromata-600);
+          }
+        }
+      }
+    }
+
+    .contact__form > .contact-button {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: stretch;
+      background: var(--neutral-600);
+      color: var(--neutral-100);
+      display: flex;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+
+      @media screen and (max-width: 1024px) {
+        order: 999;
+        width: 100%;
+      }
+
+      .cb-button__title {
+        padding-right: 0rem;
+        background-color: inherit;
+        margin-inline-start: 1.1rem;
+      }
+
+      .cb-button__arrow {
+        background-color: inherit;
+      }
+
+      .cb-button__arrow::before {
+        left: 5px;
+      }
+
+      &:hover {
+        background: var(--neutral-200);
+        color: var(--neutral-600);
+      }
+    }
+
+    .contact__form-status {
+      grid-column: 1;
+      font-family: var(--font-primary);
+      font-size: 0.875rem;
+      margin: 0;
+
+      &.is-success {
+        color: #2d7a4f;
+      }
+
+      &.is-error {
+        color: #c0392b;
+      }
+    }
+  }
+}
+</style>

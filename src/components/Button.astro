@@ -1,0 +1,5 @@
+---
+interface Props { label: string; href: string; class?: string }
+const { label, href, class: cls = "cb-btn--primary" } = Astro.props;
+---
+<a class:list={["cb-button", cls]} href={href}><span class="cb-button__title">{label}</span><span class="cb-button__arrow" aria-hidden="true"></span></a>

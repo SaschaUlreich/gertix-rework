@@ -1,0 +1,188 @@
+---
+import { asset } from "../../lib/asset";
+import Button from "../Button.astro";
+const { block } = Astro.props;
+const lines: string[] = block.heading.split("\n");
+// The track holds the items twice x4 so that translateX(-50%) loops seamlessly on wide screens
+const ticker = Array.from({ length: 8 }, () => block.ticker).flat();
+---
+<video class="hero-frontpage__video" autoplay muted loop playsinline poster={block.poster ? asset(block.poster) : undefined}>
+  {block.video && <source src={asset(block.video)} type="video/mp4" />}
+</video>
+<div class="hero-frontpage__content">
+  <h1 class="hero-frontpage__heading">{lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+  {block.intro && <p class="hero-frontpage__intro">{block.intro}</p>}
+  {block.button && <Button label={block.button.label} href={block.button.href} />}
+</div>
+{ticker.length > 0 && (
+  <div class="hero-frontpage__ticker" aria-hidden="true" style={`--ticker-duration: ${block.tickerDuration}s`}>
+    <div class="hero-frontpage__ticker-track">
+      {ticker.map((item: { text: string; separator: string }) => (
+        <>
+          <span class="hero-frontpage__ticker-item">{item.text}</span>
+          <span class="hero-frontpage__ticker-sep">{item.separator}</span>
+        </>
+      ))}
+    </div>
+  </div>
+)}
+
+<style is:global>
+@layer child-theme {
+  .cb-block--hero-frontpage {
+    position: relative;
+    overflow: hidden;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    background-color: var(--neutral-600);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-frontpage__heading {
+      color: var(--neutral-100);
+      font-family: var(--font-secondary);
+      text-shadow: 0 0 14px rgba(242, 242, 242, 0.6);
+      font-size: 3.375rem;
+      font-style: normal;
+      font-weight: 300;
+      line-height: 120%;
+      text-transform: uppercase;
+
+      @media screen and (max-width: 1024px) {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-frontpage__intro {
+      width: 40%;
+
+      @media screen and (max-width: 1024px) {
+        width: 100%;
+      }
+    }
+
+    .cb-btn--primary {
+      width: fit-content;
+      color: var(--neutral-600);
+
+      &:hover {
+        .cb-button__title,
+        .cb-button__arrow {
+          color: var(--neutral-300);
+        }
+      }
+    }
+
+    .cb-button__title {
+      background-color: var(--neutral-100);
+    }
+
+    .cb-button__arrow {
+      background-color: var(--neutral-100);
+    }
+
+    .hero-frontpage__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      z-index: 0;
+    }
+
+    .hero-frontpage__content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-block: 6rem;
+      padding-inline: 10rem;
+      color: var(--neutral-100);
+      font-family: var(--font-secondary);
+
+      @media screen and (max-width: 1024px) {
+        padding-inline: 1.25rem;
+      }
+
+      .hero-frontpage__intro,
+      .cb-button {
+        opacity: 0;
+        transform: translateY(1.5rem);
+        animation: hero-frontpage-reveal 0.7s ease forwards;
+        animation-delay: 1.5s;
+        font-family: var(--font-primary);
+      }
+
+      .cb-button {
+        animation-delay: 1.62s;
+        margin-block-start: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-frontpage__content .hero-frontpage__intro,
+      .hero-frontpage__content .cb-button {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .hero-frontpage__ticker .hero-frontpage__ticker-track {
+        animation: none;
+      }
+    }
+
+    .hero-frontpage__ticker {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      overflow: hidden;
+      border-top: var(--border-style);
+      padding-block: 1rem;
+
+      .hero-frontpage__ticker-track {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        width: max-content;
+        padding-inline-end: 1.5rem;
+        animation: hero-frontpage-ticker var(--ticker-duration, 30s) linear infinite;
+      }
+
+      .hero-frontpage__ticker-item,
+      .hero-frontpage__ticker-sep {
+        font-family: var(--font-primary);
+        font-size: 1rem;
+        text-transform: uppercase;
+        color: var(--neutral-100);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+@keyframes hero-frontpage-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-frontpage-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

@@ -1,0 +1,44 @@
+---
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource/jost/300.css";
+import "../styles/global.css";
+import { getEntry } from "astro:content";
+import { asset, isLocal } from "../lib/asset";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const site = (await getEntry("settings", "site"))!.data;
+
+// The licensed headline font is only referenced once its file is self-hosted.
+const avantGarde = "/media/fonts/ITCAvantGardePro-Bk.otf";
+const fontFace = isLocal(avantGarde)
+  ? `@font-face{font-family:"ITC Avant Garde Gothic Pro";font-weight:400;font-display:swap;src:url("${avantGarde}") format("opentype");}`
+  : `@font-face{font-family:"ITC Avant Garde Gothic Pro";font-weight:400;font-display:swap;src:local("ITC Avant Garde Gothic Pro Book"),local("ITCAvantGardePro-Bk");}`;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>@layer parent-theme, child-theme;</style>
+    <style is:inline set:html={fontFace}></style>
+    <title>{title} - {site.siteName}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href={asset("/media/favicon-light.png")} media="(prefers-color-scheme: light)" />
+    <link rel="icon" href={asset("/media/favicon-dark.png")} media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <div id="page">
+      <a class="skip-link" href="#content">Jump to page content</a>
+      <SiteHeader site={site} />
+      <main id="content">
+        <slot />
+      </main>
+      <SiteFooter site={site} />
+    </div>
+  </body>
+</html>

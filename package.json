@@ -1,0 +1,19 @@
+{
+  "name": "gertix-rework",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-assets": "node scripts/fetch-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/jost": "^5.3.1",
+    "astro": "^7.5.3",
+    "lottie-web": "^5.13.0",
+    "swiper": "^14.5.0"
+  }
+}

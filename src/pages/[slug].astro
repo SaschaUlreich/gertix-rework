@@ -1,0 +1,15 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import BlockRenderer from "../components/BlockRenderer.astro";
+
+// Every further page created in the CMS is built from the same blocks
+export async function getStaticPaths() {
+  const pages = await getCollection("pages");
+  return pages.filter((p) => p.id !== "home").map((p) => ({ params: { slug: p.id }, props: { page: p.data } }));
+}
+const { page } = Astro.props;
+---
+<Base title={page.title} description={page.description}>
+  <BlockRenderer blocks={page.blocks} />
+</Base>

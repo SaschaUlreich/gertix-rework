@@ -1,0 +1,34 @@
+---
+// Newsletter signup (visual rebuild of the Brevo form). Sends to `endpoint` once one is configured.
+interface Props { endpoint?: string; privacyHref: string }
+const { endpoint = "", privacyHref } = Astro.props;
+---
+<form class="sib_signup_form" method="post" action={endpoint || undefined} data-signup-form data-endpoint={endpoint}>
+  <div class="sib_signup_box_inside_1">
+    <p class="sib-name-area">
+      <input name="NAME" placeholder="Name" type="text" aria-label="Name" autocomplete="name" />
+    </p>
+    <p class="sib-email-area">
+      <input name="email" placeholder="E-Mail-Adresse" required type="email" aria-label="E-Mail-Adresse" autocomplete="email" />
+      <input class="sib-default-btn" type="submit" value="→" aria-label="Anmelden" />
+    </p>
+    <p class="sib-privacy-area">
+      <label>
+        <input name="privacy" required type="checkbox" />
+        <span>Ich habe die <a href={privacyHref} target="_blank">Datenschutzerklärung</a> gelesen.</span>
+      </label>
+    </p>
+    <p class="sib-status" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-signup-form]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      if (form.dataset.endpoint) return;
+      event.preventDefault();
+      const status = form.querySelector(".sib-status");
+      if (status) status.textContent = "Newsletter-Anbindung ist noch nicht konfiguriert.";
+    });
+  });
+</script>

@@ -1,0 +1,38 @@
+---
+import Hero from "./blocks/Hero.astro";
+import StatementText from "./blocks/StatementText.astro";
+import TextAnimation from "./blocks/TextAnimation.astro";
+import BusinessAreas from "./blocks/BusinessAreas.astro";
+import LogoGallery from "./blocks/LogoGallery.astro";
+import Newsletter from "./blocks/Newsletter.astro";
+import PostGallery from "./blocks/PostGallery.astro";
+import Contact from "./blocks/Contact.astro";
+
+// type -> component + wrapper classes (bleed behaviour inside the 5-column content grid)
+const registry: Record<string, { component: any; class: string }> = {
+  hero: { component: Hero, class: "cb-block--hero-frontpage cb-fullbleed--both" },
+  statementText: { component: StatementText, class: "cb-block--statement-text cb-halfbleed--right" },
+  textAnimation: { component: TextAnimation, class: "cb-block--text-animation" },
+  businessAreas: { component: BusinessAreas, class: "cb-block--business-areas cb-fullbleed--both" },
+  logoGallery: { component: LogoGallery, class: "cb-block--logo-gallery" },
+  newsletter: { component: Newsletter, class: "cb-block--newsletter cb-fullbleed--both" },
+  postGallery: { component: PostGallery, class: "cb-block--post-gallery cb-fullbleed--both" },
+  contact: { component: Contact, class: "cb-block--contact" },
+};
+
+const { blocks } = Astro.props;
+const marginStyle = (m: Record<string, number> = {}) =>
+  `--margin-lg-top:${m.lgTop ?? 100}px;--margin-lg-bottom:${m.lgBottom ?? 100}px;` +
+  `--margin-md-top:${m.mdTop ?? 50}px;--margin-md-bottom:${m.mdBottom ?? 50}px;` +
+  `--margin-sm-top:${m.smTop ?? 20}px;--margin-sm-bottom:${m.smBottom ?? 20}px;`;
+---
+{blocks.map((block: any) => {
+  const entry = registry[block.type];
+  if (!entry) return null;
+  const Block = entry.component;
+  return (
+    <section id={block.id} class:list={["cb-block", entry.class, { "business-areas--snap": block.type === "businessAreas" && block.snap }]} style={marginStyle(block.margins)}>
+      <Block block={block} />
+    </section>
+  );
+})}

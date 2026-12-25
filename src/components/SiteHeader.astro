@@ -1,0 +1,303 @@
+---
+import { asset } from "../lib/asset";
+const { site } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class="cb-site-header has-dark-logo" role="banner">
+  <nav class="cb-site-header__nav" aria-label="Primäre Navigation">
+    <div class="cb-site-header__logo-wrap">
+      <a href="/" class="custom-logo-link" rel="home"><img width="134" height="52" src={asset("/media/logo-white.png")} class="custom-logo" alt={site.siteName} decoding="async" /></a>
+      <a class="cb-site-header__logo--dark" href="/"><img width="201" height="78" src={asset("/media/logo-dark.png")} class="custom-logo" alt={site.siteName} decoding="async" /></a>
+    </div>
+    <button class="cb-site-header__burger" aria-expanded="false" aria-controls="cb-primary-menu" aria-label="Navigation öffnen" data-label-open="Navigation öffnen" data-label-close="Navigation schließen">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="14" cy="14" r="2" />
+        <circle cx="26" cy="14" r="2" />
+        <circle cx="14" cy="26" r="2" />
+        <circle cx="26" cy="26" r="2" />
+      </svg>
+    </button>
+    <div class="cb-site-header__menu-wrapper">
+      <div class="cb-site-header__menu-content">
+        <ul id="cb-primary-menu" class="cb-site-header__menu">
+          {site.nav.map((item: { label: string; href: string }) => (
+            <li class:list={["menu-item", { "current-menu-item": item.href === path }]}>
+              <a href={item.href} aria-current={item.href === path ? "page" : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".cb-site-header");
+  const burger = document.querySelector<HTMLElement>(".cb-site-header__burger");
+
+  if (header && burger) {
+    burger.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(isOpen));
+      burger.setAttribute("aria-label", (isOpen ? burger.dataset.labelClose : burger.dataset.labelOpen) ?? "");
+    });
+  }
+
+  // Transparent header over the front-page hero until the page is scrolled
+  const hero = document.querySelector("#content > .cb-block--hero-frontpage:first-child");
+  if (header && hero) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 32);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+</script>
+
+<style is:global>
+@layer child-theme {
+  .cb-site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: var(--neutral-100);
+    border-bottom: 0.5px dashed var(--neutral-400);
+
+    .cb-site-header__nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+
+      @media screen and (max-width: 1024px) {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* LOGO */
+    .custom-logo-link {
+      display: block;
+      line-height: 0;
+    }
+
+    .custom-logo {
+      display: block;
+      height: 1.625rem;
+      width: auto;
+    }
+
+    .cb-site-header__logo--dark {
+      display: none;
+      line-height: 0;
+    }
+
+    &.has-dark-logo {
+      .custom-logo-link {
+        display: none;
+      }
+
+      .cb-site-header__logo--dark {
+        display: block;
+      }
+    }
+
+    /* BURGER */
+    .cb-site-header__burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.3125rem;
+      width: 2rem;
+      height: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+
+      @media screen and (max-width: 1024px) {
+        display: flex;
+      }
+
+      circle {
+        fill: var(--neutral-400);
+        transition: fill 0.3s ease;
+      }
+    }
+
+    /* MENU */
+    .cb-site-header__menu-wrapper {
+      order: 3;
+      width: 100%;
+
+      display: flex;
+      justify-content: flex-end;
+
+      transition: grid-template-rows 0.3s ease;
+
+      @media only screen and (max-width: 767px) {
+        display: grid;
+        grid-template-rows: 0fr;
+
+        justify-content: unset;
+      }
+    }
+
+    &.is-open .cb-site-header__menu-wrapper {
+      grid-template-rows: 1fr;
+      padding-block-start: 5.25rem;
+    }
+
+    .cb-site-header__menu-content {
+      overflow: hidden;
+
+      @media screen and (max-width: 1024px) {
+        display: none;
+
+        flex-direction: column;
+        gap: 5.25rem;
+
+        padding-block: 0;
+      }
+    }
+
+    @media screen and (max-width: 1024px) {
+      &.is-open .cb-site-header__menu-content {
+        display: flex;
+      }
+    }
+
+    .cb-site-header__menu {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @media screen and (max-width: 1024px) {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.875rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+
+        .menu-item > a {
+          justify-content: flex-start;
+          white-space: normal;
+          border-radius: 0.75rem;
+          padding: 0.5rem 0.625rem;
+        }
+      }
+
+      .menu-item {
+        > a {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0.1875rem 0.625rem 0.25rem;
+          border-radius: 1.3125rem;
+          font-family: var(--font-primary);
+          font-size: 0.8rem;
+          line-height: 1.34;
+          text-transform: uppercase;
+          color: var(--neutral-600);
+          text-decoration: none;
+          font-feature-settings: "ss03" 1;
+          white-space: nowrap;
+          border: 0.5px dashed transparent;
+          transition:
+            color 0.15s ease,
+            border-color 0.15s ease;
+
+          @media only screen and (max-width: 767px) {
+            font-size: 1.3125rem;
+          }
+
+          &:hover {
+            color: var(--neutral-400);
+            border-color: var(--neutral-400);
+          }
+        }
+
+        &.current-menu-item > a {
+          background-color: var(--neutral-200);
+
+          @media only screen and (max-width: 767px) {
+            background-color: transparent;
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+    .cb-site-header__logo-wrap {
+      flex: 1;
+    }
+  }
+
+  /* Logo swap on hero pages: white logo until scrolled (dark logo stays on mobile) */
+  body:has(#content > .cb-block--hero-frontpage:first-child) .cb-site-header.has-dark-logo:not(.is-scrolled) {
+    .custom-logo-link {
+      display: block;
+
+      @media only screen and (max-width: 767px) {
+        display: none;
+      }
+    }
+
+    .cb-site-header__logo--dark {
+      display: none;
+
+      @media only screen and (max-width: 767px) {
+        display: block;
+      }
+    }
+  }
+
+  /* Transparent header over the hero */
+  body:has(#content > .cb-block--hero-frontpage:first-child) .cb-site-header {
+    background-color: transparent;
+    transition:
+      background-color 0.3s ease,
+      border-bottom-color 0.3s ease;
+
+    @media only screen and (max-width: 767px) {
+      background-color: var(--neutral-100);
+    }
+
+    .menu-item > a {
+      color: var(--neutral-100);
+      transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
+
+      @media only screen and (max-width: 767px) {
+        color: var(--neutral-600);
+      }
+
+      &:hover {
+        color: var(--neutral-100);
+      }
+    }
+
+    .current-menu-item > a {
+      color: var(--neutral-600);
+
+      &:hover {
+        color: var(--neutral-600);
+      }
+    }
+
+    &.is-scrolled {
+      background-color: var(--neutral-100);
+      border-bottom-color: var(--neutral-300);
+
+      .menu-item > a {
+        color: var(--neutral-600);
+      }
+    }
+  }
+}
+</style>

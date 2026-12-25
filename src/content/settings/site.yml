@@ -1,0 +1,31 @@
+siteName: gerti/x
+nav:
+  - { label: "01 HOME", href: "/" }
+  - { label: "02 STUDIO", href: "/studio/" }
+  - { label: "03 PORTFOLIO", href: "/portfolio/" }
+  - { label: "04 MEDIA", href: "/media/" }
+  - { label: "05 CONTACT", href: "/contact/" }
+contact:
+  phone: "+43 664 505 66 10"
+  phoneHref: "tel:+436645056610"
+  whatsapp: "https://wa.me/436645056610"
+  email: office@gertix.studio
+  linkedin: "https://www.linkedin.com/company/studio-gerti-x/"
+  booking: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2Eh3m4tMZ9NzdvytgcqWn6NdXYLiM0d6KWQj79UJjeDSHcAhjqfMRFuzyUBnmGazrWZF3bMfdl"
+  bookingLabel: Book a 30 minutes call
+  privacyHref: "/datenschutz/"
+  formEndpoint: ""
+footer:
+  newsletterHeading: Community Echo
+  newsletterText: Einmal pro Woche kuratiert von Menschen, die selbst in der Tech Branche arbeiten.
+  address: "Studio GERTIX e.U.\n\nWalcherstraße 6 Obj. 1 EG\nA-1020 Wien"
+  copyright: "[C] gerti/X 2026"
+  nav:
+    - { label: "02 STUDIO", href: "/studio/" }
+  legal:
+    - { label: AGB, href: "/agb/" }
+    - { label: Datenschutz, href: "/datenschutz/" }
+    - { label: Impressum, href: "/impressum/" }
+newsletter:
+  endpoint: ""
+  privacyHref: "/datenschutzerklaerung"

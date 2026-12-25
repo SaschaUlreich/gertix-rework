@@ -1,0 +1,74 @@
+title: 01 HOME
+description: "Connecting Innovators: Studio gerti/x ist deine Full-Service-Agentur für Tech & IT-Strategie, Corporate Design, Leadgen & Recruiting."
+blocks:
+  - type: hero
+    margins: { lgTop: 0, lgBottom: 100, mdTop: 0, mdBottom: 50, smTop: 0, smBottom: 20 }
+    heading: "connecting\ninnovators"
+    intro: Studio gerti/x ist eine Full-Service-Agentur für Brands der IT- und Techbranche. Wir agieren als Trusted Advisor und helfen Visionen mit unserem End-to-End Ansatz umzusetzen.
+    button: { label: Unser Portfolio, href: "/portfolio/" }
+    video: /media/hero.mp4
+    tickerDuration: 120
+    ticker:
+      - { text: vision positioning, separator: "×" }
+      - { text: communication strategy, separator: "→" }
+      - { text: corporate identity, separator: "→" }
+      - { text: lead generation, separator: "*" }
+      - { text: value propositions, separator: "×" }
+  - type: statementText
+    text: "Wir führen **Brands** von der **Vision** ihrer Markenbotschaft bis zur konkreten **Value Proposition**. Wir unterstützen bei der Formulierung einer **Strategie**, Gestaltung des **Corporate Designs** und setzen Maßnahmen wie **Content Creation**, **Lead Generierung** und **Recruiting**\u00a0um."
+    kpis:
+      - { value: "20+", label: years of IT-experience }
+      - { value: "30+", label: microsoft partners supported }
+      - { value: "03", label: cloud ecosystems }
+      - { value: "2.8k", label: b2b leads generated }
+  - type: textAnimation
+    margins: { smTop: 100, smBottom: 0 }
+    subline: FULL SERVICE
+    heading: "FÜNF DISZIPLINEN.\nEINE AGENTUR."
+    items:
+      - "Fünf Services die perfekt ineinander greifen:"
+      - "Im |Business Development| erarbeiten wir im Partner-Ökosystem Go-to-Market-Strategien und schärfen das Profil mittels präziser |Markenkommunikation|."
+      - "Wir generieren Neugeschäft durch datengestützte |Leadgenerierung|, bauen Teams durch zielgerichtetes |Recruiting| auf und begleiten Endkunden durch |Adoption & Change Management| bei AI-Transformationen."
+      - "ENDKUNDEN * PARTNER ECOSYSTEM → DISTRIBUTION x HERSTELLER"
+    button: { label: "meet the collective!", href: "/studio/#collective" }
+    lottie: /media/lottie/gtx-dot-spiral.json
+  - type: businessAreas
+    snap: true
+  - type: logoGallery
+    margins: { smTop: 100, smBottom: 100 }
+    heading: our clients
+    logos:
+      - { image: /media/logos/acp.png, alt: Logo von ACP, href: "https://www.acp-gruppe.com/de-at/" }
+      - { image: /media/logos/alerto.png, alt: Logo von Alerto, href: "https://www.alerto.at/" }
+      - { image: /media/logos/also.png, alt: Logo von ALSO, href: "https://www.also.com/ec/cms5/2200/de_at/" }
+      - { image: /media/logos/base-it.png, alt: base-IT Logo, href: "https://www.baseit.at/", newTab: false }
+      - { image: /media/logos/cloudschmiede.png, alt: Logo von Cloudschmiede, href: "https://cloudschmiede.at/" }
+      - { image: /media/logos/collaborative-cloud.png, alt: Logo von Collaborative Cloud, href: "https://www.collaborative.cloud/" }
+      - { image: /media/logos/forgeone.svg, alt: Logo von ForgeOne, href: "https://forgeone.solutions/de" }
+      - { image: /media/logos/ingram.png, alt: Logo von Ingram, href: "https://at.ingrammicro.eu/" }
+      - { image: /media/logos/itteam.png, alt: Logo von IT Team, href: "https://itteam.at/" }
+      - { image: /media/logos/meltiq.png, alt: meltIQ Logo, href: "https://www.meltiq.at/" }
+      - { image: /media/logos/mobilegis.png, alt: Logo von MobileGIS, href: "https://www.mobilegis.at/" }
+      - { image: /media/logos/pit-at.png, alt: Logo von PIT.AT, href: "https://pit.at/" }
+      - { image: /media/logos/plan-b.png, alt: Logo von PLAN-B, href: "https://www.plan-b.at/" }
+      - { image: /media/logos/sanocon.png, alt: Logo von Sanocon, href: "https://sanocon.at/" }
+      - { image: /media/logos/seidl.png, alt: Logo von Seidl Software, href: "https://www.seidl-software.com/" }
+      - { image: /media/logos/sentraltech.png, alt: Logo von Sentraltech, href: "https://sentraltech.eu/" }
+      - { image: /media/logos/sns.png, alt: Logo von SNS, href: "https://www.sns.at/" }
+      - { image: /media/logos/techwave.png, alt: Logo von Techwave, href: "https://techwave.at/" }
+      - { image: /media/logos/tieto.png, alt: Logo von Tieto, href: "https://www.tieto.com/de/" }
+      - { image: /media/logos/timewarp.png, alt: Logo von Timewarp, href: "https://timewarp.at/" }
+      - { image: /media/logos/toolbox.png, alt: Logo von Toolbox, href: "https://www.toolbox.at/" }
+      - { image: /media/logos/vesecon.png, alt: Logo von vesecon, href: "https://www.vesecon.com/" }
+      - { image: /media/logos/wits.png, alt: WITS Logo, href: "https://www.windberger.solutions/" }
+      - { image: /media/logos/xit.png, alt: XIT Cross IT Logo, href: "https://crossit.at/de/" }
+  - type: newsletter
+    heading: join a community of curios minds
+    subline: insights, tech update, music and digital arts
+    text: Kuratiert von Menschen, die selbst in der Tech-Branche arbeiten.
+  - type: postGallery
+    heading: Beitragsgalerie
+  - type: contact
+    margins: { mdTop: 45 }
+    heading: get in touch
+    text: Scaling your Tech Startup? Re-establishing your already solid rech brand? Hit us up!
