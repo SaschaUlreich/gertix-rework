@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/asset";
 // Newsletter signup (visual rebuild of the Brevo form). Sends to `endpoint` once one is configured.
 interface Props { endpoint?: string; privacyHref: string }
 const { endpoint = "", privacyHref } = Astro.props;
@@ -15,7 +16,7 @@ const { endpoint = "", privacyHref } = Astro.props;
     <p class="sib-privacy-area">
       <label>
         <input name="privacy" required type="checkbox" />
-        <span>Ich habe die <a href={privacyHref} target="_blank">Datenschutzerklärung</a> gelesen.</span>
+        <span>Ich habe die <a href={url(privacyHref)} target="_blank">Datenschutzerklärung</a> gelesen.</span>
       </label>
     </p>
     <p class="sib-status" aria-live="polite"></p>

@@ -1,13 +1,14 @@
 ---
-import { asset } from "../lib/asset";
+import { asset, url } from "../lib/asset";
 const { site } = Astro.props;
-const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const path = Astro.url.pathname.slice(base.length) || "/";
 ---
 <header class="cb-site-header has-dark-logo" role="banner">
   <nav class="cb-site-header__nav" aria-label="Primäre Navigation">
     <div class="cb-site-header__logo-wrap">
-      <a href="/" class="custom-logo-link" rel="home"><img width="134" height="52" src={asset("/media/logo-white.png")} class="custom-logo" alt={site.siteName} decoding="async" /></a>
-      <a class="cb-site-header__logo--dark" href="/"><img width="201" height="78" src={asset("/media/logo-dark.png")} class="custom-logo" alt={site.siteName} decoding="async" /></a>
+      <a href={url("/")} class="custom-logo-link" rel="home"><img width="134" height="52" src={asset("/media/logo-white.png")} class="custom-logo" alt={site.siteName} decoding="async" /></a>
+      <a class="cb-site-header__logo--dark" href={url("/")}><img width="201" height="78" src={asset("/media/logo-dark.png")} class="custom-logo" alt={site.siteName} decoding="async" /></a>
     </div>
     <button class="cb-site-header__burger" aria-expanded="false" aria-controls="cb-primary-menu" aria-label="Navigation öffnen" data-label-open="Navigation öffnen" data-label-close="Navigation schließen">
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,7 +23,7 @@ const path = Astro.url.pathname;
         <ul id="cb-primary-menu" class="cb-site-header__menu">
           {site.nav.map((item: { label: string; href: string }) => (
             <li class:list={["menu-item", { "current-menu-item": item.href === path }]}>
-              <a href={item.href} aria-current={item.href === path ? "page" : undefined}>{item.label}</a>
+              <a href={url(item.href)} aria-current={item.href === path ? "page" : undefined}>{item.label}</a>
             </li>
           ))}
         </ul>

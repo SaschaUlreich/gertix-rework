@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { asset } from "../../lib/asset";
+import { asset, url } from "../../lib/asset";
 const { block } = Astro.props;
 const posts = (await getCollection("exhibitions")).sort((a, b) => a.data.order - b.data.order);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
@@ -10,7 +10,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   <div class="swiper-wrapper">
     {posts.map((post) => (
       <article class="post-gallery__item swiper-slide">
-        <a class="link" href={`/exhibitions/${post.id}/`}>
+        <a class="link" href={url(`/exhibitions/${post.id}/`)}>
           <header>
             <span class="item__label item__title">{post.data.title}</span>
             <span class="item__label item__date">{fmt(post.data.date)}</span>

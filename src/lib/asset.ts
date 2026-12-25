@@ -4,6 +4,14 @@ import sources from "../data/asset-sources.json";
 import licensedFonts from "../data/licensed-fonts.json";
 
 const map: Record<string, string> = { ...sources, ...licensedFonts };
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+/** Prefixes site-internal absolute paths with the configured base path. */
+export function url(path?: string | null): string {
+  if (!path) return "";
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  return base + path;
+}
 
 /** Is the file present in /public (i.e. already self-hosted)? */
 export function isLocal(path: string): boolean {
@@ -17,6 +25,6 @@ export function isLocal(path: string): boolean {
 export function asset(path?: string | null): string {
   if (!path) return "";
   if (/^https?:\/\//.test(path)) return path;
-  if (isLocal(path)) return path;
-  return map[path] ?? path;
+  if (isLocal(path)) return url(path);
+  return map[path] ?? url(path);
 }

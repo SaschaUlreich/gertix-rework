@@ -1,5 +1,5 @@
 ---
-import { asset } from "../../lib/asset";
+import { asset, url } from "../../lib/asset";
 import CrossMark from "../CrossMark.astro";
 const { block } = Astro.props;
 ---
@@ -11,7 +11,7 @@ const { block } = Astro.props;
   {block.logos.map((logo: { image: string; alt: string; href?: string; newTab: boolean }) => {
     const img = <img src={asset(logo.image)} alt={logo.alt} width="80" height="80" loading="lazy" decoding="async" />;
     return logo.href
-      ? <a class="logo-gallery__item" href={logo.href} target={logo.newTab ? "_blank" : undefined} rel={logo.newTab ? "noopener noreferrer" : undefined}>{img}</a>
+      ? <a class="logo-gallery__item" href={url(logo.href)} target={logo.newTab ? "_blank" : undefined} rel={logo.newTab ? "noopener noreferrer" : undefined}>{img}</a>
       : <span class="logo-gallery__item">{img}</span>;
   })}
 </div>

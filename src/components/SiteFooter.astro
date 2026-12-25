@@ -1,5 +1,5 @@
 ---
-import { asset } from "../lib/asset";
+import { asset, url } from "../lib/asset";
 import SignupForm from "./SignupForm.astro";
 const { site } = Astro.props;
 const { footer, contact, newsletter } = site;
@@ -30,11 +30,11 @@ const footerBg = asset("/media/footer-bg.svg");
   </div>
   <div class="cb-site-footer__bar">
     <nav class="cb-site-footer__nav" aria-label="Footer Navigation">
-      {footer.nav.map((l: { label: string; href: string }) => <a class="cb-site-footer__nav-link" href={l.href}>{l.label}</a>)}
+      {footer.nav.map((l: { label: string; href: string }) => <a class="cb-site-footer__nav-link" href={url(l.href)}>{l.label}</a>)}
     </nav>
     <p class="cb-site-footer__copyright">{footer.copyright}</p>
     <nav class="cb-site-footer__legal" aria-label="Rechtliche Links">
-      {footer.legal.map((l: { label: string; href: string }) => <a class="cb-site-footer__legal-link" href={l.href}>{l.label}</a>)}
+      {footer.legal.map((l: { label: string; href: string }) => <a class="cb-site-footer__legal-link" href={url(l.href)}>{l.label}</a>)}
     </nav>
   </div>
 </footer>

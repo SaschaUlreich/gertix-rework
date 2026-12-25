@@ -5,7 +5,7 @@ import "@fontsource/ibm-plex-mono/600.css";
 import "@fontsource/jost/300.css";
 import "../styles/global.css";
 import { getEntry } from "astro:content";
-import { asset, isLocal } from "../lib/asset";
+import { asset, isLocal, url } from "../lib/asset";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
@@ -16,7 +16,7 @@ const site = (await getEntry("settings", "site"))!.data;
 // The licensed headline font is only referenced once its file is self-hosted.
 const avantGarde = "/media/fonts/ITCAvantGardePro-Bk.otf";
 const fontFace = isLocal(avantGarde)
-  ? `@font-face{font-family:"ITC Avant Garde Gothic Pro";font-weight:400;font-display:swap;src:url("${avantGarde}") format("opentype");}`
+  ? `@font-face{font-family:"ITC Avant Garde Gothic Pro";font-weight:400;font-display:swap;src:url("${url(avantGarde)}") format("opentype");}`
   : `@font-face{font-family:"ITC Avant Garde Gothic Pro";font-weight:400;font-display:swap;src:local("ITC Avant Garde Gothic Pro Book"),local("ITCAvantGardePro-Bk");}`;
 ---
 <!doctype html>
@@ -28,6 +28,7 @@ const fontFace = isLocal(avantGarde)
     <style is:inline set:html={fontFace}></style>
     <title>{title} - {site.siteName}</title>
     {description && <meta name="description" content={description} />}
+    {process.env.NOINDEX && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={asset("/media/favicon-light.png")} media="(prefers-color-scheme: light)" />
     <link rel="icon" href={asset("/media/favicon-dark.png")} media="(prefers-color-scheme: dark)" />
   </head>

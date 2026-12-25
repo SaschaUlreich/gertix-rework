@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/asset";
 import { getEntry } from "astro:content";
 const { block } = Astro.props;
 const { contact } = (await getEntry("settings", "site"))!.data;
@@ -53,7 +54,7 @@ const { contact } = (await getEntry("settings", "site"))!.data;
       <div class="contact__form-privacy">
         <input type="checkbox" id="contact-privacy" name="contact_privacy" value="1" required />
         <label for="contact-privacy">
-          I agree that my data will be processed to handle my request. More information in the <a href={contact.privacyHref} target="_blank" rel="noopener">privacy policy</a>.
+          I agree that my data will be processed to handle my request. More information in the <a href={url(contact.privacyHref)} target="_blank" rel="noopener">privacy policy</a>.
         </label>
       </div>
       <button type="submit" class="contact-button">
