@@ -382,10 +382,6 @@
 
   .sib-status {
     font-size: 0.875rem;
-
-    &:empty {
-      display: none;
-    }
   }
 }
 

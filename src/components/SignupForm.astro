@@ -6,6 +6,7 @@ const { endpoint = "", privacyHref } = Astro.props;
 ---
 <form class="sib_signup_form" method="post" action={endpoint || undefined} data-signup-form data-endpoint={endpoint}>
   <div class="sib_signup_box_inside_1">
+    <div class="sib-status" aria-live="polite"></div>
     <p class="sib-name-area">
       <input name="NAME" placeholder="Name" type="text" aria-label="Name" autocomplete="name" />
     </p>
@@ -19,7 +20,6 @@ const { endpoint = "", privacyHref } = Astro.props;
         <span>Ich habe die <a href={url(privacyHref)} target="_blank">Datenschutzerklärung</a> gelesen.</span>
       </label>
     </p>
-    <p class="sib-status" aria-live="polite"></p>
   </div>
 </form>
 
